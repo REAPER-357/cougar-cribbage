@@ -1,5 +1,4 @@
 node_modules/
-www/css/app.css
 android/build/
 android/app/build/
 android/.gradle/
