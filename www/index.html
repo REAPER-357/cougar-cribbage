@@ -9,7 +9,7 @@
 <link rel="stylesheet" href="css/app.css">
 <style>
 :root{--accent:#d9a441;--hi:#4ade80;--cw:56px;--fs:1}
-html[data-theme=black]{--bg:#000;--panel:#0b0b0b;--panel2:#171717;--ink:#f4f4f4;--mute:#8d8d8d;--line:#2a2a2a;--felt:#000;--felt2:#101010;--b1:#1c1c1c;--b2:#0a0a0a;--hole:#000b}
+html[data-theme=black]{--bg:#000;--panel:#111214;--panel2:#1b1c1f;--ink:#f4f4f4;--mute:#8d8d8d;--line:#2a2a2a;--felt:#000;--felt2:#101010;--b1:#1c1c1c;--b2:#0a0a0a;--hole:#000b}
 html[data-theme=dark]{--bg:#14161a;--panel:#1d2026;--panel2:#282c34;--ink:#eceef2;--mute:#97a0ad;--line:#363b46;--felt:#0a2016;--felt2:#1e5e45;--b1:#4d3524;--b2:#281a10;--hole:#000b}
 html[data-theme=light]{--bg:#f3efe6;--panel:#ffffff;--panel2:#e8e2d4;--ink:#1c1b19;--mute:#6b665c;--line:#cfc8b7;--felt:#c9dfc1;--felt2:#f1f9eb;--b1:#d9b685;--b2:#b88a55;--hole:#0008}
 html[data-hc=on]{--line:var(--ink)}
@@ -89,7 +89,6 @@ html[data-back=plain] .back{background:var(--accent)}
 .menu-btn small{display:block;color:var(--mute);font-weight:400;font-size:.75rem}
 .emblem{width:9rem;height:9rem;object-fit:contain}
 .emblem-sm{width:5rem;height:5rem;object-fit:contain}
-.sicon{width:1.8rem;height:1.8rem;object-fit:contain}
 @keyframes spin{to{transform:rotate(360deg)}}
 .spinner{width:1.8rem;height:1.8rem;border:3px solid var(--line);border-top-color:var(--accent);border-radius:50%;animation:spin .9s linear infinite}
 html[data-motion=off] *{animation:none!important;transition:none!important}
@@ -112,7 +111,6 @@ table.st{width:100%;border-collapse:collapse}.st td{padding:.35rem 0;border-bott
 @keyframes sparkFade{to{opacity:0;transform:translate(var(--dx),var(--dy)) scale(.15)}}
 @keyframes bump{0%{transform:scale(1.7)}100%{transform:scale(1)}}
 @keyframes totPop{0%{opacity:0;transform:scale(.3)}70%{transform:scale(1.25)}100%{opacity:1;transform:scale(1)}}
-@keyframes fanIn{from{opacity:0;transform:translateX(0) rotate(0deg) translateY(40px) scale(.4)}to{opacity:1;transform:translateX(var(--x)) rotate(var(--r)) translateY(0) scale(1)}}
 @keyframes boxIn{0%{opacity:0;transform:scale(.6) translateY(30px)}100%{opacity:1;transform:none}}
 @keyframes trophy{from{transform:translateY(0) rotate(-6deg) scale(1)}to{transform:translateY(-8px) rotate(6deg) scale(1.08)}}
 @keyframes sheen{0%,70%{transform:translateX(-130%) skewX(-20deg)}100%{transform:translateX(230%) skewX(-20deg)}}
@@ -136,14 +134,11 @@ table.st{width:100%;border-collapse:collapse}.st td{padding:.35rem 0;border-bott
 .pop.big{font-size:2.9rem;animation-duration:1.7s}
 .pop small{display:block;font-size:.62rem;letter-spacing:.08em;text-transform:uppercase;color:#fff;margin-top:.15rem;text-shadow:0 1px 6px #000}
 .spk{animation:sparkFade .65s ease-out forwards;transform-box:fill-box;transform-origin:center}
-.fanwrap{position:relative;width:240px;height:120px;--cw:62px}
-.fan{position:absolute;left:50%;bottom:0;margin-left:calc(var(--cw)/-2);transform:translateX(var(--x)) rotate(var(--r));transform-origin:50% 130%;animation:fanIn .85s cubic-bezier(.2,1.25,.35,1) var(--d) backwards}
 .halo{position:relative;width:9rem;height:9rem;display:flex;align-items:center;justify-content:center}
 .halo::before{content:"";position:absolute;inset:-12%;border-radius:50%;background:conic-gradient(from 0deg,transparent 0%,var(--accent) 35%,transparent 70%);filter:blur(14px);opacity:.7;animation:spin 3.2s linear infinite}
 .halo>*{position:relative;z-index:1;animation:breathe 2.8s ease-in-out infinite}
-.emblem,.emblem-sm{margin-left:auto;margin-right:auto;filter:drop-shadow(0 0 10px color-mix(in srgb,var(--accent) 55%,transparent))}
-.title{font-size:1.7rem;font-weight:900;letter-spacing:.1em;text-transform:uppercase;background:linear-gradient(90deg,var(--ink),var(--accent),#fff,var(--accent),var(--ink));background-size:250% auto;-webkit-background-clip:text;background-clip:text;color:transparent;-webkit-text-fill-color:transparent;animation:shimmer 3.5s linear infinite}
-.x29{font-weight:900;letter-spacing:.3em;font-size:.8rem;color:var(--accent);text-shadow:0 0 14px var(--accent);animation:fadeUp .6s ease-out 1.2s backwards}
+.emblem,.emblem-sm,.emblem-md,.emblem-xl{margin-left:auto;margin-right:auto;filter:drop-shadow(0 0 10px color-mix(in srgb,var(--accent) 55%,transparent))}
+.title{font-size:2.1rem;font-weight:800;letter-spacing:.02em;line-height:1.15;padding-bottom:.12em;background:linear-gradient(90deg,var(--ink),var(--accent),#fff,var(--accent),var(--ink));background-size:250% auto;-webkit-background-clip:text;background-clip:text;color:transparent;-webkit-text-fill-color:transparent;animation:shimmer 3.5s linear infinite}
 .loadbar{width:9rem;height:4px;border-radius:4px;background:var(--panel2);overflow:hidden}
 .loadbar::after{content:"";display:block;height:100%;background:linear-gradient(90deg,var(--accent),var(--hi));transform-origin:left;animation:load 1.7s ease-out forwards}
 .bgsuits{position:absolute;inset:0;overflow:hidden;pointer-events:none;z-index:0}
@@ -160,6 +155,31 @@ table.st{width:100%;border-collapse:collapse}.st td{padding:.35rem 0;border-bott
 .trophy .ic{width:1em;height:1em;margin:0 auto}
 .msg{text-shadow:0 0 12px color-mix(in srgb,var(--hi) 45%,transparent)}
 .badge{box-shadow:0 0 8px color-mix(in srgb,var(--accent) 60%,transparent)}
+
+/* ===== look: centred column, tiles, panels ===== */
+#app{max-width:46rem;margin:0 auto}
+@media (min-width:50rem){#app{box-shadow:0 0 0 1px var(--line),0 0 70px #0006}}
+.pg{padding-block:1rem 2rem;padding-inline:max(1rem,calc((100% - 38rem)/2))}
+.felt.scroll{padding-inline:0;padding-block:0}
+.hero{display:flex;flex-direction:column;align-items:center;text-align:center;gap:.8rem;padding:1.3rem 0 1.5rem}
+.emblem-xl{width:10.5rem;height:10.5rem;object-fit:contain;display:block;animation:breathe 4.5s ease-in-out infinite}
+.emblem-md{width:6.5rem;height:6.5rem;object-fit:contain;display:block}
+.tiles{display:grid;grid-template-columns:repeat(2,1fr);gap:.7rem;margin-top:.7rem}
+@media (min-width:34rem){.tiles{grid-template-columns:repeat(3,1fr)}}
+.tile{display:flex;flex-direction:column;align-items:center;justify-content:flex-start;gap:.3rem;text-align:center;min-height:8.7rem;padding:1.15rem .7rem 1rem;background:var(--panel);border:1px solid var(--line);border-radius:1rem;box-shadow:0 2px 12px #0003;transition:transform .12s,border-color .2s;width:100%}
+.tile:hover{border-color:color-mix(in srgb,var(--accent) 55%,var(--line))}
+.tile:active{transform:scale(.97);border-color:var(--accent)}
+.tile .ti{height:2.4rem;display:flex;align-items:center;justify-content:center;color:var(--accent);flex:none}
+.tile .ti .ic{width:2.1rem;height:2.1rem}
+.tile .num{font-size:2.4rem;font-weight:500;line-height:1}
+.tile b{display:block;font-size:1rem;font-weight:700}
+.tile small{display:block;color:var(--mute);font-size:.78rem;line-height:1.25}
+.tile.wide{flex-direction:row;justify-content:flex-start;align-items:center;text-align:left;gap:1rem;min-height:0;padding:.9rem 1rem}
+.tile.wide .ti{width:2.4rem}
+.panel{background:var(--panel);border:1px solid var(--line);border-radius:1rem;padding:.9rem 1rem;margin-top:.8rem}
+.panel h3{margin:0 0 .7rem;font-size:.72rem;font-weight:700;letter-spacing:.12em;text-transform:uppercase;color:var(--mute)}
+.panel .sub{color:var(--mute);font-size:.78rem;margin:.9rem 0 .4rem}
+.panel h3+.sub{margin-top:0}
 </style>
 </head>
 <body>
@@ -655,16 +675,13 @@ const teamLabel=(v,t)=>{
 };
 
 /* ---------- screens ---------- */
-const IMG={icon:null,small:null};
+const IMG={icon:null};
 function probe(k,src){const i=new Image();i.onload=()=>{IMG[k]=true;if(S.screen!=='game')render();};i.onerror=()=>{IMG[k]=false;};i.src=src;}
 function emblem(cls){
   return IMG.icon?`<img class="${cls}" src="icon.png" alt="">`:`<span class="${cls}" style="display:inline-flex;color:var(--accent)"><svg class="ic" style="width:100%;height:100%"><use href="#i-paw"/></svg></span>`;
 }
-function smallIcon(){
-  return IMG.small?`<img class="sicon" src="icon.png" alt="">`:`<svg class="ic sicon" style="color:var(--accent)"><use href="#i-paw"/></svg>`;
-}
 function bar(title,back,extra=''){
-  return `<div class="bar">${back?`<button class="ibtn" data-act="back" aria-label="Back">${ic('back')}</button>`:smallIcon()}<h1>${esc(title)}</h1>${extra}</div>`;
+  return `<div class="bar">${back?`<button class="ibtn" data-act="back" aria-label="Back">${ic('back')}</button>`:''}<h1>${esc(title)}</h1>${extra}</div>`;
 }
 function bgSuits(){
   let h='<div class="bgsuits" aria-hidden="true">';
@@ -673,70 +690,69 @@ function bgSuits(){
   return h+'</div>';
 }
 function renderSplash(){
-  const hand=[[4,0],[4,3],[10,1],[4,2],[4,1]];
-  const fan=hand.map(([r,sx],i)=>cardHTML(sx*13+r,{cls:'fan',style:`--x:${(i-2)*38}px;--r:${(i-2)*11}deg;--d:${250+i*150}ms`})).join('');
-  return `<div class="screen" data-act="skip" style="align-items:center;justify-content:center;gap:1rem;text-align:center">
+  return `<div class="screen" data-act="skip" style="align-items:center;justify-content:center;gap:1.1rem;text-align:center">
     ${bgSuits()}
     <div class="halo">${emblem('emblem')}</div>
-    <div class="fanwrap">${fan}</div>
-    <div class="x29">A PERFECT 29</div>
     <div class="title">Cougar Cribbage</div>
     <div class="loadbar"></div></div>`;
 }
+function tile(act,arg,visual,title,sub){
+  return `<button class="tile" data-act="${act}"${arg!=null?` data-arg="${arg}"`:''}><div class="ti">${visual}</div><b>${title}</b><small>${sub}</small></button>`;
+}
+function menuModal(){
+  if(!S.modal)return '';
+  const body=S.modal==='host'
+    ?`<h2 style="margin:0 0 .3rem">Host a game</h2><div class="small" style="margin-bottom:1rem">Friends on your Wi-Fi join by scanning a QR code.</div>
+      <div style="display:grid;gap:.6rem"><button class="btn" data-act="host" data-arg="2">2 players</button><button class="btn" data-act="host" data-arg="4">4 players (2 vs 2)</button><button class="btn sec" data-act="closeModal">Cancel</button></div>`
+    :`<h2 style="margin:0 0 .5rem">Hosting needs the Android app</h2><div class="small" style="margin-bottom:1rem">A web page can't open a Wi-Fi game for others to join. Install the Android app to host. Anyone can join from a browser by scanning the host's QR code with their camera.</div>
+      <button class="btn wide" data-act="closeModal">Got it</button>`;
+  return `<div class="modal" data-act="closeModal"><div class="box" data-act="noop">${body}</div></div>`;
+}
 function renderMenu(){
-  const inJoin=S.joinAddr&&!NATIVE;
-  return `<div class="screen">${bgSuits()}${bar('Cougar Cribbage',false,`<button class="ibtn" data-act="nav" data-arg="settings" aria-label="Settings">${ic('gear')}</button>`)}
-  <div class="scroll" style="padding:1rem">
-    <div style="text-align:center;margin:.2rem 0 1rem">${emblem('emblem-sm')}</div>
-    <div class="lbl">Solo vs bots</div>
-    <button class="menu-btn" data-act="solo" data-arg="2">${ic('bot')}<span>2 players<small>You vs the computer</small></span></button>
-    <button class="menu-btn" data-act="solo" data-arg="4">${ic('users')}<span>4 players (2 vs 2)<small>You and a bot partner vs two bots</small></span></button>
-    <div class="lbl">Wi-Fi game</div>
-    ${LH?`<button class="menu-btn" data-act="host" data-arg="2">${ic('wifi')}<span>Host a 2-player game<small>Friend joins by QR code on your Wi-Fi</small></span></button>
-    <button class="menu-btn" data-act="host" data-arg="4">${ic('wifi')}<span>Host a 4-player game (2 vs 2)<small>Up to three friends join; empty seats become bots</small></span></button>`
-    :`<div class="small" style="margin-bottom:.5rem">A web page can't host a Wi-Fi game. Hosting needs the Android app. To join a friend's game, scan their QR code with your camera.</div>`}
-    <button class="menu-btn" data-act="nav" data-arg="join">${ic('link')}<span>Join a game<small>Scan the host's QR with your camera, or type the address</small></span></button>
-    <div class="lbl">More</div>
-    <button class="menu-btn" data-act="nav" data-arg="rules">${ic('book')}<span>Scoring guide</span></button>
-    <button class="menu-btn" data-act="nav" data-arg="stats">${ic('chart')}<span>Stats<small>${stats.wins} wins, ${stats.losses} losses</small></span></button>
-  </div></div>`;
+  const rec=stats.games?`${stats.wins} wins · ${stats.losses} losses · best hand ${stats.best}`:'No games yet · deal your first hand';
+  return `<div class="screen">${bgSuits()}
+  <div class="scroll pg">
+    <div class="hero">${emblem('emblem-xl')}<div class="title">Cougar Cribbage</div></div>
+    <button class="tile wide" data-act="nav" data-arg="stats"><div class="ti">${ic('trophy')}</div><div><b>Your record</b><small>${rec}</small></div></button>
+    <div class="tiles">
+      ${tile('solo',2,'<span class="num">2</span>','2 Players','You vs the computer')}
+      ${tile('solo',4,'<span class="num">4</span>','4 Players','2 vs 2 with a bot partner')}
+      ${tile(LH?'hostMenu':'hostInfo',null,ic('wifi'),'Host a game',LH?'Play on your Wi-Fi':'Needs the Android app')}
+      ${tile('nav','join',ic('link'),'Join a game','Scan a QR or type the address')}
+      ${tile('nav','rules',ic('book'),'Scoring guide','How hands and pegging count')}
+      ${tile('nav','settings',ic('gear'),'Settings','Theme, colours, cards, bots')}
+    </div>
+  </div>${menuModal()}</div>`;
 }
 const seg=(key,opts,cur)=>`<div class="seg-wrap">${opts.map(([v,l])=>`<button class="seg${String(cur)===String(v)?' on':''}" data-act="set" data-arg="${key}:${v}">${l}</button>`).join('')}</div>`;
 const togRow=(key,label,sub='')=>`<div class="row" style="padding:.45rem 0"><div class="sp">${label}${sub?`<div class="small">${sub}</div>`:''}</div><button class="tog${cfg[key]?' on':''}" data-act="tog" data-arg="${key}" aria-label="${label}"></button></div>`;
+const panel=(title,body)=>`<div class="panel"><h3>${title}</h3>${body}</div>`;
 function renderSettings(){
   return `<div class="screen">${bar('Settings',true)}
-  <div class="scroll" style="padding:1rem">
-    <div style="text-align:center">${emblem('emblem-sm')}</div>
-    <div class="lbl">Your name</div>
-    <input type="text" id="nameIn" maxlength="14" value="${esc(cfg.name)}" data-change="name">
-    <div class="lbl">Theme</div>${seg('theme',[['black','Black'],['dark','Dark'],['light','Light']],cfg.theme)}
-    <div class="lbl">Colours</div>
-    <div class="row"><input type="color" value="${cfg.accent}" data-color="accent"><span class="sp">Accent (buttons, pegs, card backs)</span></div>
-    <div class="row" style="margin-top:.5rem"><input type="color" value="${cfg.hi}" data-color="hi"><span class="sp">Highlight (turn, hints, second team)</span></div>
-    <div class="lbl">Cards</div>
-    <div class="small" style="margin-bottom:.3rem">Size</div>${seg('cardSize',[['s','Small'],['m','Medium'],['l','Large']],cfg.cardSize)}
-    <div class="small" style="margin:.5rem 0 .3rem">Back design</div>${seg('cardBack',[['diamond','Diamond'],['stripes','Stripes'],['plain','Plain']],cfg.cardBack)}
-    <div class="lbl">Computer players</div>
-    ${seg('botLevel',[['easy','Easy'],['normal','Normal'],['hard','Hard']],cfg.botLevel)}
-    <div class="small" style="margin:.5rem 0 .3rem">Speed</div>${seg('botSpeed',[['fast','Fast'],['normal','Normal'],['slow','Slow']],cfg.botSpeed)}
-    <div class="lbl">Game length (new games)</div>${seg('target',[[121,'121 points'],[61,'61 points']],cfg.target)}
-    <div class="lbl">Comfort</div>
-    ${togRow('sound','Sound')}${togRow('vibrate','Vibration')}${togRow('keepAwake','Keep screen on during games')}${togRow('fx','Sparkles and confetti','Score bursts, confetti on a win')}${togRow('reduceMotion','Reduce motion','Turns off all animation')}${togRow('hc','High contrast')}
-    <div class="small" style="margin-top:.5rem">Text size</div>
-    <input type="range" min="0.9" max="1.4" step="0.05" value="${cfg.fs}" data-range="fs">
-    <div class="lbl">Backup (settings and stats)</div>
-    <div class="row"><button class="btn sec sp" data-act="export">${ic('download')}Export</button><label class="btn sec sp">${ic('upload')}Import file<input type="file" accept="application/json,.json" data-file="import" style="display:none"></label></div>
-    ${S.backup!=null?`<textarea id="bk" rows="6" class="mono" style="margin-top:.6rem;font-size:.7rem" spellcheck="false">${esc(S.backup)}</textarea>
+  <div class="scroll pg">
+    <div class="hero" style="padding:.2rem 0 .4rem">${emblem('emblem-md')}</div>
+    ${panel('You',`<input type="text" id="nameIn" maxlength="14" value="${esc(cfg.name)}" data-change="name">`)}
+    ${panel('Look',`<div class="sub">Theme</div>${seg('theme',[['black','Black'],['dark','Dark'],['light','Light']],cfg.theme)}
+      <div class="sub">Colours</div>
+      <div class="row"><input type="color" value="${cfg.accent}" data-color="accent"><span class="sp">Accent (buttons, pegs, card backs)</span></div>
+      <div class="row" style="margin-top:.5rem"><input type="color" value="${cfg.hi}" data-color="hi"><span class="sp">Highlight (turn, hints, second team)</span></div>
+      <div class="sub">Card size</div>${seg('cardSize',[['s','Small'],['m','Medium'],['l','Large']],cfg.cardSize)}
+      <div class="sub">Card back</div>${seg('cardBack',[['diamond','Diamond'],['stripes','Stripes'],['plain','Plain']],cfg.cardBack)}`)}
+    ${panel('Game',`<div class="sub">Computer players</div>${seg('botLevel',[['easy','Easy'],['normal','Normal'],['hard','Hard']],cfg.botLevel)}
+      <div class="sub">Computer speed</div>${seg('botSpeed',[['fast','Fast'],['normal','Normal'],['slow','Slow']],cfg.botSpeed)}
+      <div class="sub">Game length (new games)</div>${seg('target',[[121,'121 points'],[61,'61 points']],cfg.target)}`)}
+    ${panel('Comfort',`${togRow('sound','Sound')}${togRow('vibrate','Vibration')}${togRow('keepAwake','Keep screen on during games')}${togRow('fx','Sparkles and confetti','Score bursts, confetti on a win')}${togRow('reduceMotion','Reduce motion','Turns off all animation')}${togRow('hc','High contrast')}
+      <div class="sub">Text size</div><input type="range" min="0.9" max="1.4" step="0.05" value="${cfg.fs}" data-range="fs">`)}
+    ${panel('Backup (settings and stats)',`<div class="row"><button class="btn sec sp" data-act="export">${ic('download')}Export</button><label class="btn sec sp">${ic('upload')}Import file<input type="file" accept="application/json,.json" data-file="import" style="display:none"></label></div>
+      ${S.backup!=null?`<textarea id="bk" rows="6" class="mono" style="margin-top:.6rem;font-size:.7rem" spellcheck="false">${esc(S.backup)}</textarea>
       <div class="row" style="margin-top:.5rem"><button class="btn sec sp" data-act="copyBackup">${ic('copy')}Copy</button><button class="btn sec sp" data-act="dlBackup">${ic('download')}Save file</button><button class="btn sec sp" data-act="importText">${ic('upload')}Import text</button></div>`:''}
-    <div class="small" style="margin-top:.5rem">Import checks the file first and keeps a safety copy of what you had.</div>
-    <div class="lbl">Reset</div>
-    <button class="btn sec wide" data-act="resetStats">Reset stats</button>
-    <div style="height:1.5rem"></div>
+      <div class="small" style="margin-top:.6rem">Import checks the file first and keeps a safety copy of what you had.</div>`)}
+    ${panel('Reset',`<button class="btn sec wide" data-act="resetStats">Reset stats</button>`)}
   </div></div>`;
 }
 function renderRules(){
   return `<div class="screen">${bar('Scoring guide',true)}
-  <div class="scroll" style="padding:1rem;line-height:1.5;font-size:.92rem">
+  <div class="scroll pg" style="line-height:1.5;font-size:.92rem">
   <div class="card-box"><b>How this app plays</b><br>Counting and pegging are automatic. The board pegs for you, "Go" is called for you, and the app never miscounts. 2 players get 6 cards and discard 2. 4 players (2 vs 2, partners sit across) get 5 and discard 1. The dealer owns the crib.</div>
   <div class="lbl">Pegging (the play)</div>
   <div class="card-box"><table class="st">
@@ -760,7 +776,7 @@ function renderRules(){
 function renderStats(){
   const avg=stats.hands?(stats.handSum/stats.hands).toFixed(1):'0.0';
   const log=stats.log.slice(-20).reverse().map(l=>`<tr><td>${esc(l.d)}</td><td>${l.n} players</td><td>${l.s[0]}-${l.s[1]}</td><td align="right"><b>${l.win?'Win':'Loss'}</b></td></tr>`).join('');
-  return `<div class="screen">${bar('Stats',true)}<div class="scroll" style="padding:1rem">
+  return `<div class="screen">${bar('Stats',true)}<div class="scroll pg">
   <div class="card-box"><table class="st">
   <tr><td>Games played</td><td align="right"><b>${stats.games}</b></td></tr>
   <tr><td>Wins / losses</td><td align="right"><b>${stats.wins} / ${stats.losses}</b></td></tr>
@@ -771,12 +787,11 @@ function renderStats(){
 }
 function renderJoin(){
   const inHost=!NATIVE&&/^https?:/.test(location.protocol)&&location.host&&!/^localhost/.test(location.host);
-  return `<div class="screen">${bar('Join a game',true)}<div class="scroll" style="padding:1rem">
-  <div style="text-align:center">${emblem('emblem-sm')}</div>
-  <div class="lbl">Your name</div><input type="text" maxlength="14" value="${esc(cfg.name)}" data-change="name">
-  <div class="lbl">Host address</div>
-  <input type="text" id="addrIn" class="mono" placeholder="192.168.1.20:8765" value="${esc(S.joinAddr||(inHost?location.host:''))}" autocapitalize="off" autocomplete="off" spellcheck="false">
-  <div class="small" style="margin-top:.4rem">Same Wi-Fi as the host. Easiest: point your phone camera at the host's QR code.${location.protocol==='https:'?' (Typing an address only works in the Android app or on a page opened from the host.)':''}</div>
+  return `<div class="screen">${bar('Join a game',true)}<div class="scroll pg">
+  <div class="hero" style="padding:.2rem 0 .4rem">${emblem('emblem-md')}</div>
+  ${panel('Your name',`<input type="text" maxlength="14" value="${esc(cfg.name)}" data-change="name">`)}
+  ${panel('Host address',`<input type="text" id="addrIn" class="mono" placeholder="192.168.1.20:8765" value="${esc(S.joinAddr||(inHost?location.host:''))}" autocapitalize="off" autocomplete="off" spellcheck="false">
+    <div class="small" style="margin-top:.5rem">Same Wi-Fi as the host. Easiest: point your phone camera at the host's QR code.${location.protocol==='https:'?' (Typing an address only works in the Android app or on a page opened from the host.)':''}</div>`)}
   <button class="btn wide" style="margin-top:1rem" data-act="joinGo">${ic('play')}Join</button>
   ${S.status?`<div class="msg" style="margin-top:.8rem;color:var(--accent)">${esc(S.status)}</div>`:''}
   </div></div>`;
@@ -792,19 +807,19 @@ function lobbySeatsHTML(seats,isHost){
 function renderLobby(){
   if(S.mode==='client'){
     const l=S.lobby;
-    return `<div class="screen">${bar('Waiting for host',true)}<div class="scroll" style="padding:1rem">
+    return `<div class="screen">${bar('Waiting for host',true)}<div class="scroll pg">
       ${l?lobbySeatsHTML(l.seats,false):''}
       <div style="text-align:center;margin-top:1rem"><div class="spinner" style="margin:0 auto"></div><div class="small" style="margin-top:.6rem">The host will start the game.</div></div></div></div>`;
   }
   const ip=H.addrs[H.addrIdx];
   const url=ip?`http://${ip}:${H.port}/?join=1`:'';
   let qr='';try{if(url)qr=qrSVG(url);}catch(e){}
-  return `<div class="screen">${bar('Host a game',true)}<div class="scroll" style="padding:1rem">
-    ${ip?`<div class="qr">${qr}</div>
+  return `<div class="screen">${bar('Host a game',true)}<div class="scroll pg">
+    ${ip?`<div class="panel" style="text-align:center;margin-top:0"><div class="qr">${qr}</div>
     <div style="text-align:center;margin-top:.6rem"><div class="mono" style="font-size:1.05rem">${esc(ip)}:${H.port}</div>
     <div class="small">Friends on this Wi-Fi scan the code with their camera. It opens the game in their browser.</div></div>
     ${H.addrs.length>1?`<div class="seg-wrap" style="justify-content:center;margin-top:.5rem">${H.addrs.map((a,i)=>`<button class="seg${i===H.addrIdx?' on':''}" data-act="selAddr" data-arg="${i}">${esc(a)}</button>`).join('')}</div>`:''}
-    <div class="row" style="justify-content:center;margin-top:.5rem"><button class="btn sec" data-act="copyUrl">${ic('copy')}Copy link</button></div>`
+    <div class="row" style="justify-content:center;margin-top:.5rem"><button class="btn sec" data-act="copyUrl">${ic('copy')}Copy link</button></div></div>`
     :`<div class="card-box" style="text-align:center">${ic('wifi')}<div style="margin:.4rem 0">${S.status||'No Wi-Fi or hotspot address found.'}</div><div class="small">Connect to Wi-Fi, or turn on your phone hotspot and let friends join it, then try again.</div><button class="btn sec" style="margin-top:.6rem" data-act="retryHost">Try again</button></div>`}
     <div class="lbl">Seats</div>
     ${lobbySeatsHTML(H.seatsInfo||[],true)}
@@ -883,7 +898,7 @@ function renderGame(){
     <div class="row">${S.mode!=='client'?`<button class="btn sp" data-act="rematch">Play again</button>`:''}<button class="btn sec sp" data-act="leave">Menu</button></div></div></div>`;
   }
   return `<div class="screen">
-  <div class="bar">${smallIcon()}<h1>Cougar Cribbage</h1>
+  <div class="bar"><h1>Cougar Cribbage</h1>
     <button class="ibtn" data-act="undo" ${canUndo?'':'disabled'} aria-label="Undo">${ic('undo')}</button>
     <button class="ibtn" data-act="hint" ${canHint?'':'disabled'} aria-label="Hint">${ic('bulb')}</button>
     <button class="ibtn" data-act="back" aria-label="Menu">${ic('x')}</button></div>
@@ -917,7 +932,7 @@ function render(){
   app.innerHTML=h;
   const entering=S.lastScreen!==S.screen;S.lastScreen=S.screen;
   if(entering&&S.screen!=='game'&&S.screen!=='splash'&&!cfg.reduceMotion)
-    app.querySelectorAll('.scroll > *').forEach((el,i)=>{el.style.animation=`rise .45s cubic-bezier(.2,.85,.25,1) ${Math.min(i,14)*45}ms backwards`;});
+    app.querySelectorAll('.scroll > *:not(.tiles), .tiles > *').forEach((el,i)=>{el.style.animation=`rise .45s cubic-bezier(.2,.85,.25,1) ${Math.min(i,14)*45}ms backwards`;});
   if(S.screen==='game'&&S.view)placePegs(S.view);
 }
 function go(s){S.screen=s;try{history.pushState({s},'');}catch(e){}render();}
@@ -1169,14 +1184,18 @@ function doImport(txt){
 }
 const ACT={
   skip(){if(S.splashFin)S.splashFin();},
-  nav(a){if(a==='settings'||a==='join')S.status='';S.backup=null;go(a);},
+  nav(a){S.modal=null;if(a==='settings'||a==='join')S.status='';S.backup=null;go(a);},
+  noop(){},
+  hostMenu(){S.modal='host';render();},
+  hostInfo(){S.modal='hostinfo';render();},
+  closeModal(){S.modal=null;render();},
   back(){
     if(S.screen==='game'){if(confirm('Leave this game?'))leaveGame();return;}
     if(S.screen==='lobby'){if(S.mode==='host')stopHosting();if(ws){try{ws.close();}catch(e){}ws=null;}S.mode=null;S.screen='menu';render();return;}
     S.screen='menu';render();
   },
   solo(a){startSolo(+a);},
-  host(a){startHosting(+a);},
+  host(a){S.modal=null;startHosting(+a);},
   retryHost(){S.status='';openServer();},
   selAddr(a){H.addrIdx=+a;render();},
   copyUrl(){const u=`http://${H.addrs[H.addrIdx]}:${H.port}/?join=1`;copyText(u);},
@@ -1249,7 +1268,7 @@ window.addEventListener('resize',()=>{if(S.screen==='game')render();});
 
 /* ---------- boot ---------- */
 function boot(){
-  probe('icon','icon.png');probe('small','icon.png');
+  probe('icon','icon.png');
   applyTheme();render();
   const fromHost=!NATIVE&&/^https?:/.test(location.protocol)&&/[?&]join/.test(location.search)&&location.host;
   S.splashFin=()=>{
