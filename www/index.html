@@ -141,7 +141,7 @@ table.st{width:100%;border-collapse:collapse}.st td{padding:.35rem 0;border-bott
 .halo{position:relative;width:9rem;height:9rem;display:flex;align-items:center;justify-content:center}
 .halo::before{content:"";position:absolute;inset:-12%;border-radius:50%;background:conic-gradient(from 0deg,transparent 0%,var(--accent) 35%,transparent 70%);filter:blur(14px);opacity:.7;animation:spin 3.2s linear infinite}
 .halo>*{position:relative;z-index:1;animation:breathe 2.8s ease-in-out infinite}
-.emblem,.emblem-sm{filter:drop-shadow(0 0 10px color-mix(in srgb,var(--accent) 55%,transparent))}
+.emblem,.emblem-sm{margin-left:auto;margin-right:auto;filter:drop-shadow(0 0 10px color-mix(in srgb,var(--accent) 55%,transparent))}
 .title{font-size:1.7rem;font-weight:900;letter-spacing:.1em;text-transform:uppercase;background:linear-gradient(90deg,var(--ink),var(--accent),#fff,var(--accent),var(--ink));background-size:250% auto;-webkit-background-clip:text;background-clip:text;color:transparent;-webkit-text-fill-color:transparent;animation:shimmer 3.5s linear infinite}
 .x29{font-weight:900;letter-spacing:.3em;font-size:.8rem;color:var(--accent);text-shadow:0 0 14px var(--accent);animation:fadeUp .6s ease-out 1.2s backwards}
 .loadbar{width:9rem;height:4px;border-radius:4px;background:var(--panel2);overflow:hidden}
@@ -661,7 +661,7 @@ function emblem(cls){
   return IMG.icon?`<img class="${cls}" src="icon.png" alt="">`:`<span class="${cls}" style="display:inline-flex;color:var(--accent)"><svg class="ic" style="width:100%;height:100%"><use href="#i-paw"/></svg></span>`;
 }
 function smallIcon(){
-  return IMG.small?`<img class="sicon" src="small-icon.png" alt="">`:`<svg class="ic sicon" style="color:var(--accent)"><use href="#i-paw"/></svg>`;
+  return IMG.small?`<img class="sicon" src="icon.png" alt="">`:`<svg class="ic sicon" style="color:var(--accent)"><use href="#i-paw"/></svg>`;
 }
 function bar(title,back,extra=''){
   return `<div class="bar">${back?`<button class="ibtn" data-act="back" aria-label="Back">${ic('back')}</button>`:smallIcon()}<h1>${esc(title)}</h1>${extra}</div>`;
@@ -694,7 +694,7 @@ function renderMenu(){
     <div class="lbl">Wi-Fi game</div>
     ${LH?`<button class="menu-btn" data-act="host" data-arg="2">${ic('wifi')}<span>Host a 2-player game<small>Friend joins by QR code on your Wi-Fi</small></span></button>
     <button class="menu-btn" data-act="host" data-arg="4">${ic('wifi')}<span>Host a 4-player game (2 vs 2)<small>Up to three friends join; empty seats become bots</small></span></button>`
-    :`<div class="small" style="margin-bottom:.5rem">Hosting needs the Android app. Anyone can still join a host from this page.</div>`}
+    :`<div class="small" style="margin-bottom:.5rem">A web page can't host a Wi-Fi game. Hosting needs the Android app. To join a friend's game, scan their QR code with your camera.</div>`}
     <button class="menu-btn" data-act="nav" data-arg="join">${ic('link')}<span>Join a game<small>Scan the host's QR with your camera, or type the address</small></span></button>
     <div class="lbl">More</div>
     <button class="menu-btn" data-act="nav" data-arg="rules">${ic('book')}<span>Scoring guide</span></button>
@@ -776,7 +776,7 @@ function renderJoin(){
   <div class="lbl">Your name</div><input type="text" maxlength="14" value="${esc(cfg.name)}" data-change="name">
   <div class="lbl">Host address</div>
   <input type="text" id="addrIn" class="mono" placeholder="192.168.1.20:8765" value="${esc(S.joinAddr||(inHost?location.host:''))}" autocapitalize="off" autocomplete="off" spellcheck="false">
-  <div class="small" style="margin-top:.4rem">Same Wi-Fi as the host. Easiest: point your phone camera at the host's QR code.</div>
+  <div class="small" style="margin-top:.4rem">Same Wi-Fi as the host. Easiest: point your phone camera at the host's QR code.${location.protocol==='https:'?' (Typing an address only works in the Android app or on a page opened from the host.)':''}</div>
   <button class="btn wide" style="margin-top:1rem" data-act="joinGo">${ic('play')}Join</button>
   ${S.status?`<div class="msg" style="margin-top:.8rem;color:var(--accent)">${esc(S.status)}</div>`:''}
   </div></div>`;
@@ -1098,6 +1098,7 @@ function stopHosting(){
 function wsSend(o){if(ws&&ws.readyState===1)ws.send(JSON.stringify(o));}
 function token(){let t=LS.get('cc_token',null);if(!t){t=Math.random().toString(36).slice(2)+Math.random().toString(36).slice(2);LS.set('cc_token',t);}return t;}
 function joinLAN(addr){
+  if(location.protocol==='https:'){S.status="This secure web page can't connect to a Wi-Fi host. Scan the host's QR code with your camera instead; it opens the game straight from the host.";render();return;}
   addr=String(addr||'').trim().replace(/^https?:\/\//,'').replace(/\/.*$/,'');
   if(!addr){S.status='Enter the host address';render();return;}
   S.joinAddr=addr;S.status='Connecting...';render();
@@ -1248,7 +1249,7 @@ window.addEventListener('resize',()=>{if(S.screen==='game')render();});
 
 /* ---------- boot ---------- */
 function boot(){
-  probe('icon','icon.png');probe('small','small-icon.png');
+  probe('icon','icon.png');probe('small','icon.png');
   applyTheme();render();
   const fromHost=!NATIVE&&/^https?:/.test(location.protocol)&&/[?&]join/.test(location.search)&&location.host;
   S.splashFin=()=>{

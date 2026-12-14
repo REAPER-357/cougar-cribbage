@@ -1,7 +1,7 @@
 // Cougar Cribbage service worker: makes the hosted PWA work offline.
 // Bump CACHE when you change files so phones refresh them.
-const CACHE = "cougar-cribbage-v1";
-const FILES = ["./", "index.html", "css/app.css", "manifest.json", "icon.png", "small-icon.png"];
+const CACHE = "cougar-cribbage-v2";
+const FILES = ["./", "index.html", "css/app.css", "manifest.json", "icon.png"];
 
 self.addEventListener("install", (e) => {
   e.waitUntil(

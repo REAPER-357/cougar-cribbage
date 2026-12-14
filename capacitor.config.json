@@ -1,6 +1,6 @@
 {
   "appId": "app.cougar.cribbage",
-  "appName": "Cougar Cribbage",
+  "appName": "Cribbage",
   "webDir": "www",
   "server": {
     "androidScheme": "http",
